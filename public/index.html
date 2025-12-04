@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Time Suggester - Fyxer AI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 Meeting Time Suggester</h1>
+            <p class="subtitle">Get smart meeting time suggestions based on your calendar</p>
+        </header>
+
+        <main>
+            <form id="meetingForm" class="form-card">
+                <div class="form-group">
+                    <label for="userEmail">Your Email Address</label>
+                    <input 
+                        type="email" 
+                        id="userEmail" 
+                        name="userEmail" 
+                        placeholder="matt@fyxer.com"
+                        value="matt.ffrench@fyxer.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="fromEmail">From Email</label>
+                    <input 
+                        type="email" 
+                        id="fromEmail" 
+                        name="fromEmail" 
+                        placeholder="sender@example.com"
+                        value="john@doe.com"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="fromName">From Name</label>
+                    <input 
+                        type="text" 
+                        id="fromName" 
+                        name="fromName" 
+                        placeholder="John Doe"
+                        value="John Doe"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="emailSubject">Email Subject</label>
+                    <input 
+                        type="text" 
+                        id="emailSubject" 
+                        name="emailSubject" 
+                        placeholder="Meeting Proposal"
+                        value="Meeting Proposal"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="emailBody">Email Body</label>
+                    <textarea 
+                        id="emailBody" 
+                        name="emailBody" 
+                        rows="6"
+                        placeholder="Can you do our board meeting next week one afternoon?"
+                        required
+                    >Can you do our board meeting next week one afternoon?</textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Suggest Times</span>
+                    <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+                </button>
+            </form>
+
+            <div id="results" class="results-card" style="display: none;">
+                <h2>Suggested Meeting Times</h2>
+                <div id="slotsList" class="slots-list"></div>
+            </div>
+
+            <div id="error" class="error-card" style="display: none;">
+                <h3>❌ Error</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Fyxer AI</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
